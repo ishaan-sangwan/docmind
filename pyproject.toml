@@ -7,7 +7,10 @@ authors = [
     { name = "Ishaan Sangwan", email = "ishaansangwan@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "fastapi>=0.165.1",
+    "pydantic-settings>=2.16.4",
+]
 
 [project.scripts]
 docmind = "docmind:main"
@@ -34,3 +37,8 @@ warn_unused_configs = true
 [[tool.mypy.overrides]]
 module = ["untyped_pkg.*"]
 ignore_missing_imports = true
+
+
+[tool.pyright]
+venv='.venv'
+venvPath='.'
