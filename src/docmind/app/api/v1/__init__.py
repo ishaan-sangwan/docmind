@@ -1,8 +1,15 @@
+from enum import StrEnum
 
 from fastapi import APIRouter
 
 
-router = APIRouter(prefix="v1")
+class HealthStatus(StrEnum):
+    OK = "ok"
+
+
+router = APIRouter(prefix="/v1")
+
+
 @router.get(path="/health")
-def healthz():
-    return "ok"
+def healthz() -> HealthStatus:
+    return HealthStatus.OK
