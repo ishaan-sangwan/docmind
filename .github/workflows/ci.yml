@@ -7,82 +7,82 @@ on:
   pull_request:
     branches: [main]
 
-  concurrency:
-    group: ci:${{ github.ref }}
-    cancel-in-progress: true
+concurrency:
+  group: ci:${{ github.ref }}
+  cancel-in-progress: true
 
-  permissions:
-    contents: read
+permissions:
+  contents: read
 
-  env:
-  # Dummy values so Settings() can load; tests override the DB URL anyway
-    POSTGRES_URL: postgresql+asyncpg://ci:ci@localhost:1/ci
-    UV_LOCKED: "1"
+env:
+# Dummy values so Settings() can load; tests override the DB URL anyway
+  POSTGRES_URL: postgresql+asyncpg://ci:ci@localhost:1/ci
+  UV_LOCKED: "1"
 
-  jobs:
-    lint:
-      runs-on: ubuntu-latest
-      timeout-minutes: 10
-      steps:
-        - uses: actions/checkout@v4
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
 
-        - uses: astral-sh/setup-uv@v6
-          with:
-            enable-cache: true
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
 
-        - name: Install Python and dependencies
-          run: |
-            uv python install
-            uv sync
+      - name: Install Python and dependencies
+        run: |
+          uv python install
+          uv sync
 
-        - name: Format check
-          run: uv run ruff format --check --diff .
-        - name: Lint
-          run: uv run ruff check --output-format=github .
-        - name: Type check
-          run: uv run mypy src
-    test:
-      runs-on: ubuntu-latest
-      timeout-minutes: 15
-      permissions:
-        contents: read
-        checks: write           # to publish the test-results check
-        pull-requests: write    # to post comments on the PR
-      steps:
-        - uses: actions/checkout@v4
-          with:
-            fetch-depth: 0      # full history, so diff-cover can compare with the base branch
+      - name: Format check
+        run: uv run ruff format --check --diff .
+      - name: Lint
+        run: uv run ruff check --output-format=github .
+      - name: Type check
+        run: uv run mypy src
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      checks: write           # to publish the test-results check
+      pull-requests: write    # to post comments on the PR
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0      # full history, so diff-cover can compare with the base branch
 
-        - uses: astral-sh/setup-uv@v6
-          with:
-            enable-cache: true
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
 
-        - name: Install Python and dependencies
-          run: |
-            uv python install
-            uv sync
+      - name: Install Python and dependencies
+        run: |
+          uv python install
+          uv sync
 
-        - name: Run tests
-          run: uv run pytest --cov --cov-report=xml --junitxml=junit.xml
+      - name: Run tests
+        run: uv run pytest --cov --cov-report=xml --junitxml=junit.xml
 
-        - name: Comment test results on PR
-          if: always() && github.event_name == 'pull_request'
-          uses: EnricoMi/publish-unit-test-result-action@v2
-          with:
-            files: junit.xml
-            comment_mode: failures       # only comment when something fails
+      - name: Comment test results on PR
+        if: always() && github.event_name == 'pull_request'
+        uses: EnricoMi/publish-unit-test-result-action@v2
+        with:
+          files: junit.xml
+          comment_mode: failures       # only comment when something fails
 
-        - name: Check coverage of changed lines
-          if: always() && github.event_name == 'pull_request'
-          run: >
-            uv run diff-cover coverage.xml
-            --compare-branch=origin/${{ github.base_ref }}
-            --markdown-report diff-cover.md
-            --fail-under=80
+      - name: Check coverage of changed lines
+        if: always() && github.event_name == 'pull_request'
+        run: >
+          uv run diff-cover coverage.xml
+          --compare-branch=origin/${{ github.base_ref }}
+          --markdown-report diff-cover.md
+          --fail-under=80
 
-        - name: Comment changed-line coverage on PR
-          if: always() && github.event_name == 'pull_request'
-          uses: marocchino/sticky-pull-request-comment@v2
-          with:
-            header: diff-cover           # updates the same comment on every push instead of adding new ones
-            path: diff-cover.md
+      - name: Comment changed-line coverage on PR
+        if: always() && github.event_name == 'pull_request'
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: diff-cover           # updates the same comment on every push instead of adding new ones
+          path: diff-cover.md
