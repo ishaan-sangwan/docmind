@@ -1,8 +1,8 @@
 run-backend:
-	uv run uvicorn src.docmind.app:app
+	uv run uvicorn main:app
 
 run-debug:
-	uv run uvicorn src.docmind.app:app --reload
+	uv run uvicorn main:app --reload
 
 test:
 	uv run pytest
