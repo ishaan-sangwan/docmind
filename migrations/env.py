@@ -21,7 +21,7 @@ if config.config_file_name is not None:
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
 from src.docmind.db import Base
-from src.docmind.config.settings import settings
+from src.docmind.config.settings import settings,Settings
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,
@@ -43,7 +43,7 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = config.get_main_option("sqlalchemy.url")
+    url = config.get_main_option("sqlalchemy.url") or Settings().POSTGRES_URL
     context.configure(
         url=url,
         target_metadata=target_metadata,

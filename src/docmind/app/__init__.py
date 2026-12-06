@@ -1,1 +1,5 @@
-from .__main__ import app as app
+from .main import create_app
+
+__all__ = [
+    "create_app",
+]
