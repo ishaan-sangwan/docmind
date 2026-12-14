@@ -4,7 +4,7 @@ from logging.config import fileConfig
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
-
+from docmind.db.data_models import *
 from alembic import context
 
 # this is the Alembic Config object, which provides
@@ -20,8 +20,8 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
-from src.docmind.db import Base
-from src.docmind.config.settings import settings,Settings
+from docmind.db import Base
+from docmind.config.settings import settings,Settings
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,
@@ -29,6 +29,7 @@ target_metadata = Base.metadata
 # my_important_option = config.get_main_option("my_important_option")
 # ... etc.
 if not config.get_main_option("sqlalchemy.url"):
+    print(f"setting url to {settings.POSTGRES_URL}")
     config.set_main_option("sqlalchemy.url",settings.POSTGRES_URL)
 
 def run_migrations_offline() -> None:

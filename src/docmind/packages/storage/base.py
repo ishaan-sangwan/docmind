@@ -7,7 +7,10 @@ if TYPE_CHECKING:
 
 class StorageService(ABC):
     @abstractmethod
-    def upload_file_bytes(self, filename: str, bucket_name: str) -> str: ...
+    def upload_file_bytes(self, filename: str, bucket_name: str) -> tuple[str, str]: ...
+
+    @abstractmethod
+    def download_file(self, key: str) -> str: ...
 
 
 StorageRegistery: dict[StorageServices, StorageService] = {}
