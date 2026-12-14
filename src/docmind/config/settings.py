@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     S3_BUCKET: str = Field(default="rag_store")
 
     STORAGE_SERVICE: StorageServices = Field(default=StorageServices.AWS)
+    JWT_SECRET: str = Field(default="")
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 

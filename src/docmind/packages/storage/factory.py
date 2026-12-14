@@ -4,13 +4,18 @@ from fastapi import Depends
 
 from docmind.config.settings import StorageServices, settings
 
+from . import s3_service  # noqa: F401  (importing it registers S3StorageService)
 from .base import StorageRegistery, StorageService
 
 
 class StorageServiceFactory:
     def __call__(self) -> StorageService:
         storage_type: StorageServices = settings.STORAGE_SERVICE
-        return StorageRegistery[storage_type]
+        return StorageRegistery[storage_type]()
 
 
-StorageDepends = Annotated[StorageService, Depends(StorageServiceFactory())]
+def get_service():
+    return StorageServiceFactory()()
+
+
+StorageDepends = Annotated[StorageService, Depends(get_service)]

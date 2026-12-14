@@ -32,9 +32,16 @@ class S3StorageService(StorageService):
         self,
         filename: str,
         bucket_name: str,
-    ) -> str:
+    ) -> tuple[str, str]:
         key = self.generate_object_key(filename)
         url = self._client.generate_presigned_url(
             "put_object", Params={"Bucket": bucket_name, "Key": key}, ExpiresIn=900
         )
-        return url
+        return url, key
+
+    def download_file(self, key: str) -> str:
+        return self._client.generate_presigned_url(
+            "get_object",
+            Params={"Bucket": settings.S3_BUCKET, "Key": key},
+            ExpiresIn=1800,
+        )

@@ -2,7 +2,9 @@ from enum import StrEnum
 
 from fastapi import APIRouter
 
+from .files import files_router
 from .upload.router import upload_router
+from .users import router as user_router
 
 
 class HealthStatus(StrEnum):
@@ -11,3 +13,5 @@ class HealthStatus(StrEnum):
 
 v1_router = APIRouter(prefix="/v1")
 v1_router.include_router(upload_router)
+v1_router.include_router(user_router)
+v1_router.include_router(files_router)
