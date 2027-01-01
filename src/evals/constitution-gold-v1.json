@@ -1,0 +1,647 @@
+{
+  "dataset": "docmind-constitution-gold-v1",
+  "source_pdf": "The Constitution of India [As on 1st May, 2026], Government of India, Ministry of Law and Justice, Legislative Department. Sixth pocket size edition (diglot), amendments up to the Constitution (One Hundred and Sixth Amendment) Act, 2023. 402 pages, 360x504 pt. File: constitution-2026-05-01.pdf in this folder.",
+  "page_convention": "gold_pages are 0-based PDF page indexes into the source_pdf above (what PyMuPDF/Docling report), NOT the printed page numbers. For amendment questions they include the page whose footnote names the amending Act. Contents pages (3-30) are never gold.",
+  "split_note": "Items with \"holdout\": true are never used while tuning prompts or retrieval.",
+  "items": [
+    {
+      "id": "q001",
+      "type": "single_fact",
+      "question": "What is the minimum age to be elected President of India?",
+      "expected_answer": "35 years.",
+      "gold_articles": [
+        "58"
+      ],
+      "gold_pages": [
+        58
+      ]
+    },
+    {
+      "id": "q002",
+      "type": "single_fact",
+      "question": "For how long does the President of India hold office?",
+      "expected_answer": "Five years from the date on which they enter office.",
+      "gold_articles": [
+        "56"
+      ],
+      "gold_pages": [
+        57
+      ]
+    },
+    {
+      "id": "q003",
+      "type": "single_fact",
+      "question": "Who is the ex officio Chairman of the Council of States?",
+      "expected_answer": "The Vice-President of India.",
+      "gold_articles": [
+        "64"
+      ],
+      "gold_pages": [
+        59
+      ]
+    },
+    {
+      "id": "q004",
+      "type": "single_fact",
+      "question": "What is the minimum age to be a member of the House of the People (Lok Sabha)?",
+      "expected_answer": "25 years.",
+      "gold_articles": [
+        "84"
+      ],
+      "gold_pages": [
+        69
+      ]
+    },
+    {
+      "id": "q005",
+      "type": "single_fact",
+      "question": "What is the minimum age to be a member of the Council of States (Rajya Sabha)?",
+      "expected_answer": "30 years.",
+      "gold_articles": [
+        "84"
+      ],
+      "gold_pages": [
+        69
+      ]
+    },
+    {
+      "id": "q006",
+      "type": "single_fact",
+      "question": "How many members of the Council of States are nominated by the President?",
+      "expected_answer": "Twelve.",
+      "gold_articles": [
+        "80"
+      ],
+      "gold_pages": [
+        66
+      ]
+    },
+    {
+      "id": "q007",
+      "type": "single_fact",
+      "question": "What is the normal term of the House of the People?",
+      "expected_answer": "Five years from the date of its first meeting, unless dissolved sooner.",
+      "gold_articles": [
+        "83"
+      ],
+      "gold_pages": [
+        69
+      ]
+    },
+    {
+      "id": "q008",
+      "type": "single_fact",
+      "question": "What is the maximum gap allowed between two sessions of Parliament?",
+      "expected_answer": "Six months between the last sitting of one session and the first sitting of the next.",
+      "gold_articles": [
+        "85"
+      ],
+      "gold_pages": [
+        70
+      ]
+    },
+    {
+      "id": "q009",
+      "type": "single_fact",
+      "question": "Within how many days must the Council of States return a Money Bill to the House of the People?",
+      "expected_answer": "Fourteen days.",
+      "gold_articles": [
+        "109"
+      ],
+      "gold_pages": [
+        79,
+        80
+      ]
+    },
+    {
+      "id": "q010",
+      "type": "single_fact",
+      "question": "Up to what age does a Supreme Court judge hold office?",
+      "expected_answer": "Until the age of 65.",
+      "gold_articles": [
+        "124"
+      ],
+      "gold_pages": [
+        87
+      ],
+      "holdout": true
+    },
+    {
+      "id": "q011",
+      "type": "single_fact",
+      "question": "Up to what age does a High Court judge hold office?",
+      "expected_answer": "Until the age of 62.",
+      "gold_articles": [
+        "217"
+      ],
+      "gold_pages": [
+        129
+      ]
+    },
+    {
+      "id": "q012",
+      "type": "single_fact",
+      "question": "What is the minimum age to be appointed Governor of a State?",
+      "expected_answer": "35 years.",
+      "gold_articles": [
+        "157"
+      ],
+      "gold_pages": [
+        101
+      ]
+    },
+    {
+      "id": "q013",
+      "type": "single_fact",
+      "question": "What is the official language of the Union?",
+      "expected_answer": "Hindi in Devanagari script.",
+      "gold_articles": [
+        "343"
+      ],
+      "gold_pages": [
+        233
+      ],
+      "holdout": true
+    },
+    {
+      "id": "q014",
+      "type": "single_fact",
+      "question": "How many languages are listed in the Eighth Schedule?",
+      "expected_answer": "22.",
+      "gold_articles": [
+        "Eighth Schedule"
+      ],
+      "gold_pages": [
+        355,
+        356
+      ]
+    },
+    {
+      "id": "q015",
+      "type": "single_fact",
+      "question": "How often must the President constitute a Finance Commission?",
+      "expected_answer": "Within two years of the commencement of the Constitution and thereafter at the end of every fifth year, or earlier if the President considers it necessary.",
+      "gold_articles": [
+        "280"
+      ],
+      "gold_pages": [
+        192
+      ]
+    },
+    {
+      "id": "q016",
+      "type": "single_fact",
+      "question": "What limit does the Constitution set on the size of the Union Council of Ministers?",
+      "expected_answer": "The total number of ministers, including the Prime Minister, must not exceed 15% of the total number of members of the House of the People.",
+      "gold_articles": [
+        "75"
+      ],
+      "gold_pages": [
+        64
+      ]
+    },
+    {
+      "id": "q017",
+      "type": "single_fact",
+      "question": "Who presides over a joint sitting of the two Houses of Parliament?",
+      "expected_answer": "The Speaker of the House of the People.",
+      "gold_articles": [
+        "118"
+      ],
+      "gold_pages": [
+        85
+      ],
+      "holdout": true
+    },
+    {
+      "id": "q018",
+      "type": "article_lookup",
+      "question": "What does Article 21A guarantee?",
+      "expected_answer": "Free and compulsory education for all children aged six to fourteen, in the manner the State determines by law.",
+      "gold_articles": [
+        "21A"
+      ],
+      "gold_pages": [
+        41
+      ]
+    },
+    {
+      "id": "q019",
+      "type": "article_lookup",
+      "question": "What does Article 17 do?",
+      "expected_answer": "It abolishes untouchability and forbids its practice in any form; enforcing any disability arising from it is an offence punishable by law.",
+      "gold_articles": [
+        "17"
+      ],
+      "gold_pages": [
+        39
+      ]
+    },
+    {
+      "id": "q020",
+      "type": "article_lookup",
+      "question": "What does Article 14 provide?",
+      "expected_answer": "The State shall not deny any person equality before the law or the equal protection of the laws within the territory of India.",
+      "gold_articles": [
+        "14"
+      ],
+      "gold_pages": [
+        36
+      ]
+    },
+    {
+      "id": "q021",
+      "type": "article_lookup",
+      "question": "What does Article 21 protect?",
+      "expected_answer": "No person shall be deprived of life or personal liberty except according to procedure established by law.",
+      "gold_articles": [
+        "21"
+      ],
+      "gold_pages": [
+        41
+      ],
+      "holdout": true
+    },
+    {
+      "id": "q022",
+      "type": "article_lookup",
+      "question": "Which article gives the President the power to grant pardons?",
+      "expected_answer": "Article 72.",
+      "gold_articles": [
+        "72"
+      ],
+      "gold_pages": [
+        62
+      ]
+    },
+    {
+      "id": "q023",
+      "type": "article_lookup",
+      "question": "Which article allows the President to promulgate ordinances when Parliament is not in session?",
+      "expected_answer": "Article 123.",
+      "gold_articles": [
+        "123"
+      ],
+      "gold_pages": [
+        86
+      ]
+    },
+    {
+      "id": "q024",
+      "type": "article_lookup",
+      "question": "Which article deals with the proclamation of a national emergency?",
+      "expected_answer": "Article 352.",
+      "gold_articles": [
+        "352"
+      ],
+      "gold_pages": [
+        238
+      ]
+    },
+    {
+      "id": "q025",
+      "type": "article_lookup",
+      "question": "Which article provides for President's rule in a State when its constitutional machinery fails?",
+      "expected_answer": "Article 356.",
+      "gold_articles": [
+        "356"
+      ],
+      "gold_pages": [
+        241
+      ]
+    },
+    {
+      "id": "q026",
+      "type": "article_lookup",
+      "question": "Which article provides for a financial emergency?",
+      "expected_answer": "Article 360.",
+      "gold_articles": [
+        "360"
+      ],
+      "gold_pages": [
+        247
+      ],
+      "holdout": true
+    },
+    {
+      "id": "q027",
+      "type": "article_lookup",
+      "question": "Which article sets out Parliament's power and procedure to amend the Constitution?",
+      "expected_answer": "Article 368.",
+      "gold_articles": [
+        "368"
+      ],
+      "gold_pages": [
+        258
+      ]
+    },
+    {
+      "id": "q028",
+      "type": "article_lookup",
+      "question": "Which article creates the office of the Comptroller and Auditor-General of India?",
+      "expected_answer": "Article 148.",
+      "gold_articles": [
+        "148"
+      ],
+      "gold_pages": [
+        98
+      ]
+    },
+    {
+      "id": "q029",
+      "type": "article_lookup",
+      "question": "Which article vests superintendence of elections in the Election Commission?",
+      "expected_answer": "Article 324.",
+      "gold_articles": [
+        "324"
+      ],
+      "gold_pages": [
+        216
+      ]
+    },
+    {
+      "id": "q030",
+      "type": "amendment_history",
+      "question": "Which constitutional amendment inserted Article 21A?",
+      "expected_answer": "The Constitution (Eighty-sixth Amendment) Act, 2002.",
+      "gold_articles": [
+        "21A"
+      ],
+      "gold_pages": [
+        41
+      ]
+    },
+    {
+      "id": "q031",
+      "type": "amendment_history",
+      "question": "Which amendment added the Fundamental Duties in Article 51A?",
+      "expected_answer": "The Constitution (Forty-second Amendment) Act, 1976.",
+      "gold_articles": [
+        "51A"
+      ],
+      "gold_pages": [
+        55
+      ]
+    },
+    {
+      "id": "q032",
+      "type": "amendment_history",
+      "question": "Which amendment created the GST Council under Article 279A?",
+      "expected_answer": "The Constitution (One Hundred and First Amendment) Act, 2016.",
+      "gold_articles": [
+        "279A"
+      ],
+      "gold_pages": [
+        190
+      ],
+      "holdout": true
+    },
+    {
+      "id": "q033",
+      "type": "amendment_history",
+      "question": "Which amendment inserted Article 300A on the right to property?",
+      "expected_answer": "The Constitution (Forty-fourth Amendment) Act, 1978.",
+      "gold_articles": [
+        "300A"
+      ],
+      "gold_pages": [
+        200
+      ]
+    },
+    {
+      "id": "q034",
+      "type": "amendment_history",
+      "question": "Which amendment added the Tenth Schedule on disqualification for defection?",
+      "expected_answer": "The Constitution (Fifty-second Amendment) Act, 1985.",
+      "gold_articles": [
+        "Tenth Schedule"
+      ],
+      "gold_pages": [
+        375
+      ]
+    },
+    {
+      "id": "q035",
+      "type": "amendment_history",
+      "question": "Which amendment lowered the voting age from 21 to 18?",
+      "expected_answer": "The Constitution (Sixty-first Amendment) Act, 1988, amending Article 326.",
+      "gold_articles": [
+        "326"
+      ],
+      "gold_pages": [
+        217
+      ]
+    },
+    {
+      "id": "q036",
+      "type": "amendment_history",
+      "question": "Which amendment capped the size of the Council of Ministers at 15% of the Lok Sabha?",
+      "expected_answer": "The Constitution (Ninety-first Amendment) Act, 2003, inserting Article 75(1A).",
+      "gold_articles": [
+        "75"
+      ],
+      "gold_pages": [
+        64
+      ],
+      "holdout": true
+    },
+    {
+      "id": "q037",
+      "type": "multi_hop",
+      "question": "What is the official language of the Union, and how many languages does the Eighth Schedule list?",
+      "expected_answer": "Hindi in Devanagari script (Article 343); the Eighth Schedule lists 22 languages.",
+      "gold_articles": [
+        "343",
+        "Eighth Schedule"
+      ],
+      "gold_pages": [
+        233,
+        355,
+        356
+      ]
+    },
+    {
+      "id": "q038",
+      "type": "multi_hop",
+      "question": "If someone's fundamental rights are violated, which articles let them approach the Supreme Court and the High Court directly?",
+      "expected_answer": "Article 32 for the Supreme Court and Article 226 for High Courts.",
+      "gold_articles": [
+        "32",
+        "226"
+      ],
+      "gold_pages": [
+        49,
+        134
+      ]
+    },
+    {
+      "id": "q039",
+      "type": "multi_hop",
+      "question": "How many members can the Council of States have in total, and how many of them are nominated?",
+      "expected_answer": "Up to 250: 12 nominated by the President plus not more than 238 representatives of the States and Union territories (Article 80(1)). The text gives 12 and 238; the 250 total is their sum.",
+      "gold_articles": [
+        "80"
+      ],
+      "gold_pages": [
+        66
+      ]
+    },
+    {
+      "id": "q040",
+      "type": "multi_hop",
+      "question": "What are the minimum ages for the President and for a Governor, and are they the same?",
+      "expected_answer": "Both are 35 years (Article 58 for the President, Article 157 for a Governor), so yes.",
+      "gold_articles": [
+        "58",
+        "157"
+      ],
+      "gold_pages": [
+        58,
+        101
+      ],
+      "holdout": true
+    },
+    {
+      "id": "q041",
+      "type": "multi_hop",
+      "question": "Which Schedule divides legislative subjects between the Union and the States, and what are its three lists called?",
+      "expected_answer": "The Seventh Schedule: List I (Union List), List II (State List) and List III (Concurrent List), read with Article 246.",
+      "gold_articles": [
+        "246",
+        "Seventh Schedule"
+      ],
+      "gold_pages": [
+        175,
+        340
+      ]
+    },
+    {
+      "id": "q042",
+      "type": "multi_hop",
+      "question": "Which Parts of the Constitution deal with Panchayats and with Municipalities?",
+      "expected_answer": "Part IX deals with Panchayats and Part IXA with Municipalities.",
+      "gold_articles": [
+        "Part IX",
+        "Part IXA"
+      ],
+      "gold_pages": [
+        149,
+        157
+      ]
+    },
+    {
+      "id": "q043",
+      "type": "paraphrased",
+      "question": "Can the government stop me from moving to another state and settling there?",
+      "expected_answer": "Citizens have the right to move freely throughout India and to reside and settle anywhere in it (Article 19(1)(d) and (e)), subject only to reasonable restrictions by law in the interests of the general public or of Scheduled Tribes (Article 19(5)).",
+      "gold_articles": [
+        "19"
+      ],
+      "gold_pages": [
+        39,
+        40
+      ]
+    },
+    {
+      "id": "q044",
+      "type": "paraphrased",
+      "question": "Can a 12-year-old legally be employed in a factory?",
+      "expected_answer": "No. Article 24 prohibits employing children below fourteen in any factory, mine or other hazardous employment.",
+      "gold_articles": [
+        "24"
+      ],
+      "gold_pages": [
+        44
+      ]
+    },
+    {
+      "id": "q045",
+      "type": "paraphrased",
+      "question": "Can I be tried twice for the same crime?",
+      "expected_answer": "No. Article 20(2) says no person shall be prosecuted and punished for the same offence more than once.",
+      "gold_articles": [
+        "20"
+      ],
+      "gold_pages": [
+        41
+      ],
+      "holdout": true
+    },
+    {
+      "id": "q046",
+      "type": "paraphrased",
+      "question": "Is owning property still a fundamental right?",
+      "expected_answer": "No. The 44th Amendment (1978) omitted Article 19(1)(f) and Article 31 and inserted Article 300A, which says no person shall be deprived of property save by authority of law, so it is a constitutional right, not a fundamental right.",
+      "gold_articles": [
+        "19",
+        "31",
+        "300A"
+      ],
+      "gold_pages": [
+        40,
+        46,
+        200
+      ]
+    },
+    {
+      "id": "q047",
+      "type": "paraphrased",
+      "question": "Who audits the government's accounts?",
+      "expected_answer": "The Comptroller and Auditor-General of India (Articles 148 to 151).",
+      "gold_articles": [
+        "148",
+        "149"
+      ],
+      "gold_pages": [
+        98,
+        99
+      ]
+    },
+    {
+      "id": "q048",
+      "type": "unanswerable",
+      "question": "Who is the current Chief Justice of India?",
+      "expected_answer": "NOT_IN_DOCUMENTS",
+      "gold_articles": [],
+      "gold_pages": []
+    },
+    {
+      "id": "q049",
+      "type": "unanswerable",
+      "question": "What did the Supreme Court decide in its 2023 judgment on Article 370?",
+      "expected_answer": "NOT_IN_DOCUMENTS",
+      "gold_articles": [],
+      "gold_pages": []
+    },
+    {
+      "id": "q050",
+      "type": "unanswerable",
+      "question": "How many seats did each party win in the 2024 Lok Sabha election?",
+      "expected_answer": "NOT_IN_DOCUMENTS",
+      "gold_articles": [],
+      "gold_pages": [],
+      "holdout": true
+    },
+    {
+      "id": "q051",
+      "type": "unanswerable",
+      "question": "What is the current population of Kerala?",
+      "expected_answer": "NOT_IN_DOCUMENTS",
+      "gold_articles": [],
+      "gold_pages": []
+    },
+    {
+      "id": "q052",
+      "type": "unanswerable",
+      "question": "What is the salary of a Member of Parliament today?",
+      "expected_answer": "NOT_IN_DOCUMENTS (Article 106 leaves salaries to be set by Parliament by law; no amount is in the Constitution).",
+      "gold_articles": [
+        "106"
+      ],
+      "gold_pages": [
+        78
+      ]
+    }
+  ],
+  "verified": "2026-12-30: every expected_answer and gold_page checked against the text of source_pdf."
+}

@@ -1,3 +1,5 @@
+from datetime import UTC, datetime
+
 from sqlalchemy import MetaData
 from sqlalchemy.orm import DeclarativeBase
 
@@ -12,3 +14,8 @@ NAMING_CONVENTION = {
 
 class Base(DeclarativeBase):
     metadata = MetaData(naming_convention=NAMING_CONVENTION)
+
+
+def utcnow() -> datetime:
+    """The current UTC time without an offset, as the timestamp columns store it."""
+    return datetime.now(UTC).replace(tzinfo=None)

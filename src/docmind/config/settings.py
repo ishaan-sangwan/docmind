@@ -1,6 +1,6 @@
 from enum import StrEnum
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,6 +21,22 @@ class Settings(BaseSettings):
 
     STORAGE_SERVICE: StorageServices = Field(default=StorageServices.AWS)
     JWT_SECRET: str = Field(default="")
+    JWT_EXPIRE_MINUTES: int = Field(default=60)
+    REDIS_URL: str = Field(default="")
+    CACHING_SERVICE: str = Field(default="null")
+    LOG_LEVEL: str = Field(default="info")
+    MESSAGE_QUEUE_SERVICE: str = Field(default="")
+    RABBIT_MQ_URL: str = Field(default="")
+    MINIMAX_API_KEY: SecretStr = Field(default=SecretStr(""))
+    MINIMAX_GROUP_ID: str = Field(default="")
+    GOOGLE_API_KEY: SecretStr = Field(default=SecretStr(""))
+    # Changing this requires re-ingesting files: vectors from different models
+    # are not comparable.
+    EMBEDDER_TYPE: str = Field(default="huggingface")
+    LANGFUSE_PUBLIC_KEY: str = Field(default="")
+    LANGFUSE_SECRET_KEY: str = Field(default="")
+    LANGFUSE_HOST: str = Field(default="http://localhost:3001")
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 

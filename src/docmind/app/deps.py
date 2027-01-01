@@ -4,6 +4,7 @@ from typing import Annotated
 from fastapi import Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from docmind.db.services.chat import ChatService
 from docmind.db.services.files import FilesService
 from docmind.db.services.users import UsersService
 
@@ -28,3 +29,10 @@ def get_users_service(session: SessionDep) -> UsersService:
 
 
 UserDeps = Annotated[UsersService, Depends(get_users_service)]
+
+
+def get_chat_service(session: SessionDep) -> ChatService:
+    return ChatService(session)
+
+
+ChatDeps = Annotated[ChatService, Depends(get_chat_service)]

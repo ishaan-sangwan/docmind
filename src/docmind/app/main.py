@@ -11,6 +11,8 @@ from docmind.app.api.v1 import v1_router
 from docmind.app.deps import SessionDep
 from docmind.config.settings import Settings
 from docmind.db.session import make_engine, make_sessionmaker
+from packages.caching.redis import close_redis, init_redis
+from packages.message_queue import close_message_queue, init_message_queue
 
 logger = logging.getLogger(__name__)
 
@@ -26,7 +28,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         engine = make_engine(settings.POSTGRES_URL)
         app.state.sessionmaker = make_sessionmaker(engine)
+        await init_redis(settings.REDIS_URL)
+        await init_message_queue()
         yield
+        await close_message_queue()
+        await close_redis()
         await engine.dispose()
 
     app = FastAPI(lifespan=lifespan)

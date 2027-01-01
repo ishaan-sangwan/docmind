@@ -13,7 +13,7 @@ class StorageService(ABC):
     def download_file(self, key: str) -> str: ...
 
 
-StorageRegistery: dict[StorageServices, StorageService] = {}
+StorageRegistery: dict[StorageServices, type[StorageService]] = {}
 
 
 def register_storage(service_type: StorageServices):

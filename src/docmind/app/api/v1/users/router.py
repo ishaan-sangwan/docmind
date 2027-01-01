@@ -1,6 +1,7 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 
 from docmind.app.deps import UserDeps
+from docmind.db.services.users import EmailTaken
 from docmind.utils.models import User
 
 from .models import CreateUser, ResponseUser
@@ -24,7 +25,10 @@ async def get_users(user_service: UserDeps):
 @router.post("/", description="create user")
 async def create_users(user: CreateUser, user_service: UserDeps):
     user_data = User(**user.model_dump())
-    created_user = await user_service.create_user(user_data)
+    try:
+        created_user = await user_service.create_user(user_data)
+    except EmailTaken as e:
+        raise HTTPException(status_code=409, detail="email already registered") from e
     return created_user
 
 

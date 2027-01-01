@@ -11,6 +11,7 @@ class FileList:
     name: str
     key: str
     user_id: str
+    published: bool
 
 
 @dataclass(slots=True)
