@@ -18,3 +18,4 @@ class File(Base):
     object_key: Mapped[str] = mapped_column()
     user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"))
     user: Mapped["User"] = relationship(back_populates="files")
+    published: Mapped[bool] = mapped_column(default=False)

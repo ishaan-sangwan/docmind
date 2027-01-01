@@ -1,6 +1,7 @@
 from typing import TYPE_CHECKING
 
 import boto3
+from botocore.config import Config
 
 from docmind.config.settings import StorageServices, settings
 
@@ -20,7 +21,11 @@ class S3StorageService(StorageService):
             endpoint_url=settings.S3STORAGEURL,
             aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
             aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
-            region_name=settings.AWS_REGION,
+            # SigV4 signs for a region, so one is always needed.
+            region_name=settings.AWS_REGION or "us-east-1",
+            # The older SigV2 signs Content-Type, which browsers add to uploads
+            # themselves, so every upload of a typed file was refused.
+            config=Config(signature_version="s3v4"),
         )
 
         self._client: S3Client = client

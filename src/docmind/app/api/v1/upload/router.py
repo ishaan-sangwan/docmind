@@ -2,8 +2,8 @@ from fastapi import APIRouter
 
 from docmind.app.deps import FilesDeps
 from docmind.config.settings import settings
-from docmind.packages.auth import UserDeps
-from docmind.packages.storage import StorageDepends
+from packages.auth import UserDeps
+from packages.storage import StorageDepends
 
 from .models import UploadFile
 

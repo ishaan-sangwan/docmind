@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from docmind.utils.models.files import FileList
 
@@ -31,6 +31,7 @@ class FilesService(BaseService):
                 name=i.name,
                 key=i.object_key,
                 user_id=str(i.user_id),
+                published=i.published,
             )
             for i in result
         ]
@@ -44,6 +45,12 @@ class FilesService(BaseService):
                 name=result.name,
                 key=result.object_key,
                 user_id=str(result.user_id),
+                published=result.published,
             )
         else:
             raise FileNotFound
+
+    async def mark_file_published(self, id: str):
+        query = update(File).where(File.id == id).values(published=True)
+        await self._session.execute(query)
+        await self._session.commit()

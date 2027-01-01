@@ -1,3 +1,4 @@
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 import jwt
@@ -17,7 +18,17 @@ class JWTService(AuthService):
     def __init__(self, app_settings: Settings):
         self._settings = settings
 
-    def authenticate_bearer(self, authorization: str) -> AuthUser:
+    def create_token(self, user_id: str) -> str:
+        expires = datetime.now(UTC) + timedelta(
+            minutes=self._settings.JWT_EXPIRE_MINUTES
+        )
+        return jwt.encode(
+            {"id": user_id, "exp": expires},
+            self._settings.JWT_SECRET,
+            algorithm="HS256",
+        )
+
+    def authenticate(self, authorization: str) -> AuthUser:
         try:
             if not authorization.startswith("Bearer "):
                 raise NoBearerToken
@@ -31,11 +42,13 @@ class JWTService(AuthService):
         except NoBearerToken as e:
             msg = "bearer token not found"
             raise HTTPException(status_code=401, detail=msg) from e
+        except jwt.InvalidTokenError as e:
+            raise HTTPException(status_code=401, detail="invalid token") from e
 
 
 def get_user(authorization: Annotated[str, Header(...)]):
     service = JWTService(settings)
-    return service.authenticate_bearer(authorization)
+    return service.authenticate(authorization)
 
 
 UserDeps = Annotated[AuthUser, Depends(get_user)]
