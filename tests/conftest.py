@@ -1,6 +1,11 @@
 import os
 from collections.abc import AsyncIterator, Iterator
 
+# Environment variables win over .env, so tests never touch the real Redis or
+# RabbitMQ. Must run before docmind is imported: settings load at import time.
+os.environ["CACHING_SERVICE"] = "null"
+os.environ["MESSAGE_QUEUE_SERVICE"] = ""
+
 import pytest
 from alembic import command
 from alembic.config import Config
