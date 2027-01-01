@@ -21,8 +21,11 @@ class UvicornStyleFormatter(logging.Formatter):
     RESET = "\033[0m"
 
     def __init__(
-        self, fmt="%(levelprefix)s %(message)s", datefmt=None, use_colors=True
-    ):
+        self,
+        fmt: str | None = "%(levelprefix)s %(message)s",
+        datefmt: str | None = None,
+        use_colors: bool = True,
+    ) -> None:
         super().__init__(fmt, datefmt)
         # Automatically disable colors if output is piped to a file (not a TTY)
         self.use_colors = use_colors and sys.stdout.isatty()

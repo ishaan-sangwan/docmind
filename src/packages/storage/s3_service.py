@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 class S3StorageService(StorageService):
     def __init__(
         self,
-    ):
+    ) -> None:
         client = boto3.client(
             "s3",
             endpoint_url=settings.S3STORAGEURL,
@@ -30,7 +30,7 @@ class S3StorageService(StorageService):
 
         self._client: S3Client = client
 
-    def generate_object_key(self, filename: str):
+    def generate_object_key(self, filename: str) -> str:
         return f"rag_storage/{filename}"
 
     def upload_file_bytes(

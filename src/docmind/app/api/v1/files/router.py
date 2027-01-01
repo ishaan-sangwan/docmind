@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException
 
 from docmind.app.deps import FilesDeps
 from docmind.db.services.files import FileNotFound
+from docmind.utils.models.files import FileList
 from packages.caching.decorator import cache
 from packages.logging import get_logger
 from packages.message_queue import MessageQueueDeps, Task
@@ -17,7 +18,7 @@ router = APIRouter(
 
 
 @router.get("/")
-async def list_files(files_service: FilesDeps) -> list:
+async def list_files(files_service: FilesDeps) -> list[FileList]:
     result = await files_service.list_files()
     return result
 
@@ -42,8 +43,7 @@ async def download_file(
 @router.post("/publish")
 async def publish_file(
     id: str, file_service: FilesDeps, message_service: MessageQueueDeps
-):
+) -> None:
     logger.info(f"publishing {id=}")
-    result = await message_service.create_task("ingestion", Task(args={"file_id": id}))
+    await message_service.create_task("ingestion", Task(args={"file_id": id}))
     await file_service.mark_file_published(id)
-    return result

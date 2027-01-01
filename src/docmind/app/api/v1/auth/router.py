@@ -13,6 +13,8 @@ auth_router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 def issue_token(user: User) -> TokenResponse:
+    if user.id is None:
+        raise ValueError("cannot issue a token for a user without an id")
     return TokenResponse(
         access_token=JWTService(settings).create_token(user.id),
         expires_in=settings.JWT_EXPIRE_MINUTES * 60,

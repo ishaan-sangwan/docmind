@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from collections.abc import Callable
 from typing import Any
 
 from .enums import CachingServices
@@ -32,8 +33,11 @@ class CachingService(ABC):
 CachingRegistery: dict[str, type[CachingService]] = dict()
 
 
-def register(service_type: CachingServices):
-    def wrapper(cls):
+def register[T: CachingService](
+    service_type: CachingServices,
+) -> Callable[[type[T]], type[T]]:
+    def wrapper(cls: type[T]) -> type[T]:
         CachingRegistery[service_type] = cls
+        return cls
 
     return wrapper

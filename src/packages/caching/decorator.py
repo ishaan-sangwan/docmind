@@ -1,6 +1,6 @@
 from collections.abc import Awaitable, Callable
 from functools import wraps
-from typing import ParamSpec, TypeVar
+from typing import ParamSpec, TypeVar, cast
 
 from packages.logging import get_logger
 
@@ -28,7 +28,7 @@ def cache(
             key = service._make_key(key_prefix, *args, **kwargs)
             hit, value = await service.get(key)
             if hit:
-                return value
+                return cast(T, value)
             result = await func(*args, **kwargs)
             await service.set(key, result, expiry=ttl)
             return result
