@@ -1,7 +1,7 @@
 import asyncio
 import threading
 from functools import lru_cache
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from packages.logging import get_logger
 
@@ -39,13 +39,15 @@ def _load_model() -> SentenceTransformer:
         logger.warning("CUDA is not available, embedding on the CPU")
     logger.info(f"Loading {MODEL_NAME} on {device}")
     # The checkpoint defaults to float16, which is unreliable on GTX 16-series GPUs.
-    kwargs = {"device": device, "model_kwargs": {"dtype": torch.float32}}
+    model_kwargs: dict[str, Any] = {"dtype": torch.float32}
     try:
         # Skips the Hub's update check, which can hang on a bad network.
-        return SentenceTransformer(MODEL_NAME, local_files_only=True, **kwargs)
+        return SentenceTransformer(
+            MODEL_NAME, local_files_only=True, device=device, model_kwargs=model_kwargs
+        )
     except OSError:
         logger.info(f"{MODEL_NAME} is not cached, downloading it")
-        return SentenceTransformer(MODEL_NAME, **kwargs)
+        return SentenceTransformer(MODEL_NAME, device=device, model_kwargs=model_kwargs)
 
 
 def _encode(texts: list[str]) -> list[list[float]]:
@@ -56,7 +58,8 @@ def _encode(texts: list[str]) -> list[list[float]]:
             normalize_embeddings=True,
             show_progress_bar=False,
         )
-    return vectors.tolist()
+    result: list[list[float]] = vectors.tolist()
+    return result
 
 
 @register(EmbedderType.HUGGINGFACE)

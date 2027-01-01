@@ -3,6 +3,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from uuid import UUID
 
 import httpx
 import numpy as np
@@ -46,7 +47,7 @@ class IngestionPipeline:
         self._http_client = http_client
         self._embedder = get_embedder(embedder_type)()
 
-    def add_chunking_strategy(self, chunking_strategy: ChunkingStrategy):
+    def add_chunking_strategy(self, chunking_strategy: ChunkingStrategy) -> None:
         self._chunking_strategies.append(chunking_strategy)
 
     @asynccontextmanager
@@ -68,7 +69,7 @@ class IngestionPipeline:
 
             yield dest
 
-    async def ingest_file(self, file_id: str):
+    async def ingest_file(self, file_id: str) -> None:
         from .loader import load
 
         file_data = await self._file_service.get_file(file_id)
@@ -77,9 +78,9 @@ class IngestionPipeline:
             loaded_file: IngestionFile = load(file_path, file_data.id)
             all_embeddings = []
             for strategy in self._chunking_strategies:
-                meta_data = {
+                meta_data: ChunkMetadata = {
                     "file_name": loaded_file.file_name,
-                    "file_id": loaded_file.file_id,
+                    "file_id": UUID(loaded_file.file_id),
                 }
                 chunks = strategy.chunk(loaded_file.pages, meta_data)
                 logger.debug(f"{len(chunks)=}")

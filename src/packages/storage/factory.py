@@ -14,7 +14,7 @@ class StorageServiceFactory:
         return StorageRegistery[storage_type]()
 
 
-def get_service():
+def get_service() -> StorageService:
     return StorageServiceFactory()()
 
 

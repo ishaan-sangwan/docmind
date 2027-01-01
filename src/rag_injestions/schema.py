@@ -1,12 +1,13 @@
 from dataclasses import dataclass
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 from uuid import UUID
 
 
 class ChunkMetadata(TypedDict):
     file_id: UUID
     file_name: str
-    page: int | None
+    # Set by the chunking strategy, once it knows which page a chunk is from.
+    page: NotRequired[int | None]
 
 
 @dataclass

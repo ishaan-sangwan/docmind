@@ -8,7 +8,7 @@ if TYPE_CHECKING:
 @dataclass(slots=True)
 class FileList:
     id: str
-    name: str
+    name: str | None
     key: str
     user_id: str
     published: bool

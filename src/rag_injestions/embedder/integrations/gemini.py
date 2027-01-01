@@ -13,7 +13,7 @@ EMBEDDING_DIMENSIONS = 768
 
 @register(EmbedderType.GEMINI)
 class GeminiEmbedder(Embedder):
-    def __init__(self):
+    def __init__(self) -> None:
         self._model = GoogleGenerativeAIEmbeddings(
             model="models/gemini-embedding-001",
             api_key=settings.GOOGLE_API_KEY,

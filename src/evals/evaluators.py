@@ -91,7 +91,7 @@ def parse_verdict(text: str) -> dict[str, Any]:
     match = re.search(r"\{.*\}", text, re.DOTALL)
     if not match:
         raise ValueError(f"The judge didn't reply with JSON: {text[:200]!r}")
-    verdict = json.loads(match[0])
+    verdict: dict[str, Any] = json.loads(match[0])
     if not all(isinstance(verdict.get(key), bool) for key in ("refused", "correct")):
         raise ValueError(f"The judge's verdict is incomplete: {verdict}")
     return verdict

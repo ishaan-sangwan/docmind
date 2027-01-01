@@ -4,6 +4,7 @@ from typing import Any
 from redis.asyncio import Redis
 
 from .base import CachingService, register
+from .enums import CachingServices
 
 # One client per process. Set by init_redis() from the app lifespan.
 # Never `from ... import redis_client`: that copies the value at import time.
@@ -29,7 +30,7 @@ def get_redis() -> Redis:
     return redis_client
 
 
-@register("redis")
+@register(CachingServices.REDIS)
 class RedisCache(CachingService):
     """Cache an async function's result in Redis.
 

@@ -10,7 +10,7 @@ from fastapi.sse import EventSourceResponse, ServerSentEvent
 from langchain_core.messages import (
     AIMessage,
     AIMessageChunk,
-    BaseMessage,
+    AnyMessage,
     HumanMessage,
     ToolMessage,
 )
@@ -36,7 +36,7 @@ AgentDeps = Annotated[DocMindAgent, Depends(get_agent)]
 @dataclass(slots=True, frozen=True)
 class OpenChat:
     chat: Chat
-    history: list[BaseMessage]
+    history: list[AnyMessage]
 
 
 async def open_chat(

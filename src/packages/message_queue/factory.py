@@ -10,7 +10,7 @@ from .base import MQService
 from .registery import _MESSAGE_QUEUE_REGISTERY
 
 
-def import_all_in_dir():
+def import_all_in_dir() -> None:
     current_file = Path(__file__).resolve()
     current_dir = current_file.parent
 

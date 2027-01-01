@@ -16,7 +16,7 @@ class FileNotFound(Exception):
 
 
 class FilesService(BaseService):
-    async def create_file(self, filename: str, user_id: UUID, key: str):
+    async def create_file(self, filename: str, user_id: UUID, key: str) -> None:
         new_file = File(name=filename, user_id=user_id, object_key=key)
 
         self._session.add(new_file)
@@ -50,7 +50,7 @@ class FilesService(BaseService):
         else:
             raise FileNotFound
 
-    async def mark_file_published(self, id: str):
+    async def mark_file_published(self, id: str) -> None:
         query = update(File).where(File.id == id).values(published=True)
         await self._session.execute(query)
         await self._session.commit()

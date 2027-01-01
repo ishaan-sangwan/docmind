@@ -46,7 +46,7 @@ class JWTService(AuthService):
             raise HTTPException(status_code=401, detail="invalid token") from e
 
 
-def get_user(authorization: Annotated[str, Header(...)]):
+def get_user(authorization: Annotated[str, Header(...)]) -> AuthUser:
     service = JWTService(settings)
     return service.authenticate(authorization)
 

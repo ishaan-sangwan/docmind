@@ -1,12 +1,12 @@
 from collections.abc import AsyncIterator
 from functools import lru_cache
-from typing import Any, Protocol, Self
+from typing import Any, Literal, Protocol, Self
 
 from deepagents import create_deep_agent
 from langchain.agents import create_agent
+from langchain.agents.middleware.types import InputAgentState
 from langchain_anthropic import ChatAnthropic
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import BaseMessage
 from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import BaseTool
 from langfuse import Langfuse
@@ -44,11 +44,10 @@ class AgentModeNotSupported(Exception):
 class DocMindAgent(Protocol):
     def astream(
         self,
-        input: dict[str, list[BaseMessage]],
+        input: InputAgentState,
         config: RunnableConfig | None = None,
-        stream_mode: str = "messages",
-        *args,
-        **kwargs,
+        *,
+        stream_mode: Literal["messages"] = "messages",
     ) -> AsyncIterator[Any]: ...
 
 
@@ -103,7 +102,7 @@ def build_default_llm() -> ChatAnthropic:
         base_url="https://api.minimax.io/anthropic",
         timeout=60,
         stop=None,
-        max_tokens=128_000,
+        max_tokens_to_sample=128_000,
     )
 
 
