@@ -33,7 +33,7 @@ jobs:
       - name: Install Python and dependencies
         run: |
           uv python install
-          uv sync
+          uv sync --dev
 
       - name: Format check
         run: uv run ruff format --check --diff .
